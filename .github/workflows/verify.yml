@@ -1,0 +1,30 @@
+name: verify
+
+# The reproducibility claims in README.md should not depend on someone
+# remembering to run the checks by hand.
+on:
+  push:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.lock
+
+      - name: Install the pinned environment
+        run: python -m pip install -r requirements.lock
+
+      - name: Check the manuscript against the code (183 checks)
+        run: python verify_manuscript.py
+
+      - name: Re-derive the mathematics by independent methods
+        run: python independent_audit.py
+
+      - name: Assert zero power of the circular test and monotone k_hat
+        run: python test_circularity.py
