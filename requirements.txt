@@ -1,0 +1,4 @@
+# Pinned to the versions that generated the figures and JSON records in this
+# repository. verify_manuscript.py needs neither package.
+numpy==2.5.5
+matplotlib==3.11.2
