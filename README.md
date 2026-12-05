@@ -84,13 +84,13 @@ and `git status --short` printing **nothing**, which means all five figures and 
 
 **Total: about 75 s of compute** for all four scripts (clone ~6 s; pinned install ~5 s with a warm pip cache) — under two minutes on a laptop.
 
-### If your `python3` is older than 3.10
+### If your `python3` is older than 3.12
 
 ```bash
 python3 -V
 ```
 
-If that reports 3.9 or earlier, step 1 still runs unchanged — it needs no third-party packages and passes on 3.9.6 — so you can read the 183 checks immediately. For steps 2 and 3, use a newer interpreter:
+If that reports 3.11 or earlier, step 1 still runs unchanged — it needs no third-party packages and passes on 3.9.6 — so you can read the 183 checks immediately. For steps 2 and 3, use Python 3.12 or newer, the floor `numpy==2.5.5` sets:
 
 - **Homebrew (macOS):** `brew install python@3.12`, then call `python3.12` explicitly.
 - **uv:** `uv venv --python 3.12 .venv && source .venv/bin/activate`
@@ -121,7 +121,7 @@ Then install the pinned versions from step 3 (`python3 -m pip install -r require
 | `independent_audit.py` | Adversarial re-derivation of every analytic claim using deliberately *different* methods (60-digit decimal arithmetic; Fisher information from the empirical variance of the score; the diffusion exit probability from the backward Kolmogorov ODE rather than Monte Carlo; ternary search rather than root-finding). Imports nothing from `akrasia_bounds.py`, so agreement is not an artefact of a shared implementation. |
 | `Makefile` | `make verify` runs the four scripts and then asserts that the regenerated figures and JSON records are byte-identical to the committed ones; `make deps` installs the pins. |
 | `requirements.txt` | Pinned dependencies: `numpy==2.5.5`, `matplotlib==3.11.2`. |
-| `requirements.lock` | The exact resolved environment the outputs were regenerated in — Python 3.14.6 plus all eleven packages, written by `pip freeze`. |
+| `requirements.lock` | The exact resolved environment the outputs were regenerated in — Python 3.14.6 plus all eleven packages, hash-pinned and platform-universal (`uv pip compile --universal --generate-hashes`). |
 
 ### Verified numbers
 
@@ -159,13 +159,13 @@ Then install the pinned versions from step 3 (`python3 -m pip install -r require
 
 ## Requirements
 
-Python 3.10+, `numpy` 2.5.5 and `matplotlib` 3.11.2. Both versions are pinned in [`requirements.txt`](requirements.txt):
+Python 3.12+ — the floor set by `numpy==2.5.5`; `matplotlib==3.11.2` would also run on 3.11 — with `numpy` 2.5.5 and `matplotlib` 3.11.2. Both versions are pinned in [`requirements.txt`](requirements.txt):
 
 ```bash
 python3 -m pip install -r requirements.txt
 ```
 
-The shipped outputs were regenerated under Python 3.14.6; the whole resolved set — that interpreter's eleven packages — is fixed in [`requirements.lock`](requirements.lock), written by `pip freeze`. `python3 -m pip install -r requirements.lock` installs exactly that set instead of the two direct pins.
+The shipped outputs were regenerated under Python 3.14.6; the whole resolved set — that interpreter's eleven packages — is fixed in [`requirements.lock`](requirements.lock), resolved for every platform and hash-pinned with `uv pip compile --universal --generate-hashes`. `python3 -m pip install -r requirements.lock` (or `uv pip install -r requirements.lock`) installs exactly that set instead of the two direct pins, verifying each file against its sha256.
 
 No other dependencies — in particular, no `scipy`: root-finding, maximum-likelihood estimation, and the exact binomial tail are implemented directly. `verify_manuscript.py` needs neither package, so its 183 checks run on a bare interpreter.
 
