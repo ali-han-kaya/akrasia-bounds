@@ -24,8 +24,8 @@ Reproducibility package for the methodological note *"Fitting a Noise-Only Model
 |---|---|
 | `akrasia_bounds.py` | Single self-contained script. Derives, numerically verifies, and plots every quantitative claim in Results 1–4. Writes four figures plus `verified_numbers.json`. |
 | `circularity_analysis.py` | Produces `Figure5_circularity.png` and `circularity_numbers.json`: the absorption result and the power comparison between the direct test and the nested likelihood-ratio test. |
-| `test_circularity.py` | Unit tests for the circularity analysis. |
-| `verify_manuscript.py` | Cross-check: asserts that every number quoted in the manuscript matches the script's output, that standard results are attributed rather than claimed, and that no synthetic result is described as empirical. 138 checks. Exits 0 when all pass. |
+| `test_circularity.py` | Simulation script, not a unit test: reruns the circular procedure on biased data and prints a power table (`b_true` against power and mean `k_hat`). It contains no assertions, so it reports the result for inspection rather than enforcing it. |
+| `verify_manuscript.py` | Cross-check: asserts that every number quoted in the manuscript matches the script's output, that standard results are attributed rather than claimed, and that no synthetic result is described as empirical. 183 checks. Exits 0 when all pass. |
 | `independent_audit.py` | Adversarial re-derivation of every analytic claim using deliberately *different* methods (60-digit decimal arithmetic; Fisher information from the empirical variance of the score; the diffusion exit probability from the backward Kolmogorov ODE rather than Monte Carlo; ternary search rather than root-finding). Imports nothing from `akrasia_bounds.py`, so agreement is not an artefact of a shared implementation. |
 
 ### Verified numbers
@@ -75,9 +75,9 @@ Run from this directory, so that the scripts find the manuscript and the JSON re
 ```bash
 python3 akrasia_bounds.py         # ~50 s; writes Figures 1-4 + verified_numbers.json
 python3 circularity_analysis.py   # ~5 s; writes Figure 5 + circularity_numbers.json
-python3 verify_manuscript.py      # 138 checks; exits 0 if all pass
+python3 verify_manuscript.py      # 183 checks; exits 0 if all pass
 python3 independent_audit.py      # re-derives the mathematics by other means
-python3 test_circularity.py       # unit tests for the circularity analysis
+python3 test_circularity.py       # simulation; prints a power table, not a unit test
 ```
 
 Fully deterministic: all randomness derives from `SEED = 20260721`, declared at the top of `akrasia_bounds.py`. Re-running within the same software environment reproduces `verified_numbers.json` byte for byte. Across `numpy` versions the last one or two significant digits of a few floating-point entries can differ; every manuscript number is far above that tolerance, which is why `verify_manuscript.py` passes under both.
