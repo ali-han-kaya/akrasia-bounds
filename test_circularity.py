@@ -5,8 +5,8 @@ Procedure under test (what Section 4 says is 'not a test'):
   3. compute dV using the FITTED k-hat
   4. binomial test: does P(choose immediate) exceed 1/2 where dV(k-hat)>0 ?
 If the manuscript is right, power should equal alpha (~0.05). The script asserts
-that no bias level pushes it above alpha, and that mean k_hat rises with b;
-it exits non-zero if either check fails.
+that no bias level pushes it above alpha, that mean k_hat rises with b, and that
+it ends up at least twice k_true; it exits non-zero if any check fails.
 """
 import sys
 import numpy as np
@@ -59,8 +59,10 @@ for b in (0.0,0.2,0.35,0.5):
         rows.append((b,n,power,kbar))
         print(f"{b:>7.2f} {n:>9} {power:>21.3f} {kbar:>11.3f}")
 
-# The two claims the table is meant to demonstrate.
-ALPHA=0.05
+# The claims the table is meant to demonstrate.
+ALPHA=0.05         # the circular test must stay at its nominal size
+K_TRUE=0.10
+INFLATION_MIN=2.0  # the manuscript reports ~3x; assert the weaker 2x
 failures=[]
 for b,_,power,_ in rows:
     if power>ALPHA:
@@ -68,8 +70,12 @@ for b,_,power,_ in rows:
 khats=[kbar for _,_,_,kbar in rows]
 if not all(x<y for x,y in zip(khats,khats[1:])):
     failures.append("mean k_hat is not increasing in b_true: "+", ".join(f"{v:.3f}" for v in khats))
+k_top=khats[-1]; b_top=rows[-1][0]
+if k_top<INFLATION_MIN*K_TRUE:
+    failures.append(f"mean k_hat at b_true={b_top:.2f} is {k_top:.3f}, below {INFLATION_MIN}x k_true={K_TRUE}")
 if failures:
     for msg in failures: print("FAIL  "+msg)
     sys.exit(1)
 print(f"ALL CHECKS PASSED — power <= {ALPHA} at every b_true; mean k_hat increasing: "
-      +", ".join(f"{v:.3f}" for v in khats))
+      +", ".join(f"{v:.3f}" for v in khats)
+      +f" ({k_top/K_TRUE:.2f}x k_true at b_true={b_top:.2f})")
