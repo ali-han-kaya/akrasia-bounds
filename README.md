@@ -178,17 +178,17 @@ It runs `verify_manuscript.py`, `independent_audit.py`, `akrasia_bounds.py` and 
 
 ## Reproducing everything
 
-Run from this directory, so that the scripts find the manuscript and the JSON records beside them.
+Run from this directory, so that `verify_manuscript.py` finds the manuscript and the two JSON records beside it, and the plotting scripts write their outputs here.
 
 ```bash
 python3 akrasia_bounds.py         # ~65 s; writes Figures 1-4 + verified_numbers.json
 python3 circularity_analysis.py   # ~4 s; writes Figure 5 + circularity_numbers.json
 python3 verify_manuscript.py      # 183 checks; exits 0 if all pass
 python3 independent_audit.py      # re-derives the mathematics by other means
-python3 test_circularity.py       # simulation; prints a power table, not a unit test
+python3 test_circularity.py       # optional; ~16 s; writes nothing, prints a power table
 ```
 
-Fully deterministic: all randomness derives from `SEED = 20260721`, declared at the top of `akrasia_bounds.py`. Re-running within the same software environment reproduces `verified_numbers.json` byte for byte. Across `numpy` versions the last one or two significant digits of a few floating-point entries can differ; every manuscript number is far above that tolerance, which is why `verify_manuscript.py` passes under both.
+All simulation randomness comes from `SEED = 20260721`, declared at the top of `akrasia_bounds.py` and repeated in `circularity_analysis.py`; re-running within the same software environment reproduces `verified_numbers.json` byte for byte. `test_circularity.py` is the exception: it seeds its own generator with `4242`, so its table is identical from run to run, but nothing in it comes from `SEED`. Across `numpy` versions the last one or two significant digits of a few floating-point entries can differ; every manuscript number is far above that tolerance, which is why `verify_manuscript.py` passes under both.
 
 ## Main results verified
 
