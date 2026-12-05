@@ -1,0 +1,936 @@
+{
+  "result1_one_half_ceiling": {
+    "max_P_akrasia_observed": 0.4999999999997455,
+    "strictly_below_one_half": true,
+    "n_grid_points": 400000
+  },
+  "result2a_derivative_check": {
+    "max_abs_error_analytic_vs_numeric": 6.06173722328407e-11,
+    "derivative_strictly_negative_for_positive_DV": true
+  },
+  "result2b_monotone_sensitivity_no_critical_tau": {
+    "DV=0.1": true,
+    "DV=0.5": true,
+    "DV=1.0": true,
+    "DV=2.0": true
+  },
+  "result3a_fisher_zero_at_indifference": {
+    "I_at_DV_zero_max": 0.0
+  },
+  "result3b_d_optimal_design": {
+    "x_star_root_of_x_tanh_half_x_eq_2": 2.3993572805154653,
+    "x_star_by_grid_maximisation": 2.39935588003225,
+    "agreement_abs_diff": 1.4004832151748303e-06,
+    "P_immediate_at_x_star": 0.08322172019951783,
+    "g_at_x_star": 0.43922883989064515
+  },
+  "result4_ddm_correspondence": [
+    {
+      "DV": 0.5,
+      "kappa": 1.0,
+      "a": 1.0,
+      "s": 1.0,
+      "implied_tau_2_kappa_a_over_s2": 2.0,
+      "softmax_analytic_P_A": 0.2689414213699951,
+      "ddm_monte_carlo_P_A": 0.26775,
+      "abs_diff": 0.001191421369995116,
+      "fraction_absorbed": 1.0
+    },
+    {
+      "DV": 1.0,
+      "kappa": 1.0,
+      "a": 0.8,
+      "s": 1.0,
+      "implied_tau_2_kappa_a_over_s2": 1.6,
+      "softmax_analytic_P_A": 0.1679816148660755,
+      "ddm_monte_carlo_P_A": 0.1674,
+      "abs_diff": 0.0005816148660754972,
+      "fraction_absorbed": 1.0
+    },
+    {
+      "DV": 0.3,
+      "kappa": 2.0,
+      "a": 1.2,
+      "s": 1.4,
+      "implied_tau_2_kappa_a_over_s2": 2.4489795918367347,
+      "softmax_analytic_P_A": 0.32416553465585773,
+      "ddm_monte_carlo_P_A": 0.32545,
+      "abs_diff": 0.0012844653441422826,
+      "fraction_absorbed": 1.0
+    }
+  ],
+  "result5a_scale_invariance": {
+    "max_abs_difference_after_rescaling": 2.220446049250313e-16
+  },
+  "recovery_synthetic": {
+    "n_trials_per_participant": 216,
+    "n_participants": 60,
+    "n_converged": 60,
+    "pearson_r_log_scale": 0.9552672660827631,
+    "pearson_r_raw_scale": 0.9748659133890866,
+    "rmse_log_scale": 0.29769517439840476,
+    "rmse_raw_scale": 0.4772399586350136,
+    "median_abs_proportional_error": 0.15548641038413671,
+    "k_true": 0.1,
+    "design": "4 reward magnitudes x 6 delays, R_A = 1 (normalised)"
+  },
+  "result5b_k_tau_ridge": {
+    "single_cell_design": {
+      "k_hat": 0.0681132075471698,
+      "tau_hat": 1.4858490566037734,
+      "k_true": 0.1,
+      "tau_true": 2.0,
+      "n_trials": 800,
+      "tau_95_lo": 0.6509433962264151,
+      "tau_95_hi": 9.0,
+      "tau_95_width_factor": 13.82608695652174,
+      "k_95_lo": 0.01,
+      "k_95_hi": 0.17603773584905663,
+      "frac_of_grid_inside_95_region": 0.054765625,
+      "tau_95_hits_grid_edge": true
+    },
+    "factorial_design": {
+      "k_hat": 0.09025157232704402,
+      "tau_hat": 2.209433962264151,
+      "k_true": 0.1,
+      "tau_true": 2.0,
+      "n_trials": 624,
+      "tau_95_lo": 1.7641509433962261,
+      "tau_95_hi": 2.7103773584905655,
+      "tau_95_width_factor": 1.5363636363636364,
+      "k_95_lo": 0.07088050314465409,
+      "k_95_hi": 0.1179245283018868,
+      "frac_of_grid_inside_95_region": 0.0097265625,
+      "tau_95_hits_grid_edge": false
+    }
+  },
+  "bias_recovery_synthetic": {
+    "b_true": 0.35,
+    "b_hat": 0.2700000000000001,
+    "tau_true": 3.0,
+    "tau_hat": 3.4092050209205023,
+    "n_trials": 600,
+    "loglik_noise_plus_bias": -225.91821355951035,
+    "loglik_noise_only": -257.617743812231,
+    "likelihood_ratio_statistic": 63.399060505441355,
+    "chi2_1df_p_value": 1.6879850263796504e-15,
+    "pooled_akrasia_rate_all_DV_positive": 0.328,
+    "pooled_rate_exceeds_one_half": false,
+    "diagnostic_window_0_to_b": {
+      "n_trials_in_window": 100,
+      "akrasia_rate_in_window": 0.55,
+      "exceeds_one_half_ceiling": true,
+      "exact_binomial_p_vs_one_half": 0.18410080866334347
+    },
+    "akrasia_rate_beyond_b": 0.18,
+    "note": "Pooling across the whole DV>0 region dilutes the ceiling violation; the test must be applied pointwise, in the window 0 < DV < b, which requires dense sampling just above each participant's indifference point."
+  },
+  "bias_recovery_monte_carlo": {
+    "b_true": 0.35,
+    "tau_true": 3.0,
+    "n_trials": 600,
+    "n_datasets": 4000,
+    "b_hat_mean": 0.35141750000000005,
+    "b_hat_median": 0.35000000000000003,
+    "b_hat_sd": 0.043520847990387905,
+    "b_hat_bias": 0.0014175000000000715,
+    "b_hat_bias_mc_se": 0.0006881250267579379,
+    "b_hat_bias_pct_of_true": 0.40500000000002045,
+    "b_hat_q025": 0.2700000000000001,
+    "b_hat_q975": 0.44,
+    "b_hat_central95_halfwidth": 0.08499999999999996,
+    "tau_hat_mean": 3.017928870292887,
+    "tau_hat_sd": 0.25539922301696905,
+    "tau_hat_bias": 0.017928870292887034,
+    "single_draw_b_hat": 0.2700000000000001,
+    "single_draw_tau_hat": 3.4092050209205023,
+    "single_draw_percentile": 3.2,
+    "single_draw_z": -1.870770073643372,
+    "note": "The estimator is unbiased to within Monte-Carlo error; the single draw reported by bias_recovery() is a low-percentile realisation, not evidence of bias. Note also that k is held at its true value throughout this check, so nothing can 'leak into k_hat' here."
+  },
+  "window_dilution": {
+    "n_trials": 240,
+    "n_window_dV_positive": 100,
+    "binomial_critical_count": 59,
+    "rows": [
+      {
+        "b_true": 0.0,
+        "frac_of_window_below_b": 0.0,
+        "mean_P_akrasia_inside_band": NaN,
+        "mean_P_akrasia_outside_band": 0.21233244608652924,
+        "expected_pooled_rate": 0.21233244608652924,
+        "rate_needed_to_reject": 0.59
+      },
+      {
+        "b_true": 0.1,
+        "frac_of_window_below_b": 0.1,
+        "mean_P_akrasia_inside_band": 0.5068177592350381,
+        "mean_P_akrasia_outside_band": 0.23030922618195235,
+        "expected_pooled_rate": 0.2579600794872609,
+        "rate_needed_to_reject": 0.59
+      },
+      {
+        "b_true": 0.2,
+        "frac_of_window_below_b": 0.3,
+        "mean_P_akrasia_inside_band": 0.5444318548367476,
+        "mean_P_akrasia_outside_band": 0.20623895199833023,
+        "expected_pooled_rate": 0.3076968228498555,
+        "rate_needed_to_reject": 0.59
+      },
+      {
+        "b_true": 0.35,
+        "frac_of_window_below_b": 0.4,
+        "mean_P_akrasia_inside_band": 0.6324579805187027,
+        "mean_P_akrasia_outside_band": 0.22369885800982,
+        "expected_pooled_rate": 0.38720250701337305,
+        "rate_needed_to_reject": 0.59
+      },
+      {
+        "b_true": 0.5,
+        "frac_of_window_below_b": 0.5,
+        "mean_P_akrasia_inside_band": 0.7034358472489411,
+        "mean_P_akrasia_outside_band": 0.2332862559043081,
+        "expected_pooled_rate": 0.4683610515766246,
+        "rate_needed_to_reject": 0.59
+      }
+    ],
+    "note": "The band where the bias can lift P(A) above 1/2 is not a small minority of the window at larger b; it is the weakness of the excess inside it, pooled against the deficit outside, that costs the test its power."
+  },
+  "lrt_size_check": {
+    "circularity_analysis": {
+      "n_datasets": 20000,
+      "rejections": 997,
+      "empirical_size": 0.04985,
+      "mc_standard_error": 0.0015389115877788432,
+      "ci95_lo": 0.04683373328795347,
+      "ci95_hi": 0.05286626671204653,
+      "nominal_inside_ci95": true,
+      "n_tau_grid": 45,
+      "n_bias_grid": 31
+    },
+    "power_analysis": {
+      "n_datasets": 20000,
+      "rejections": 996,
+      "empirical_size": 0.0498,
+      "mc_standard_error": 0.0015381800934871053,
+      "ci95_lo": 0.04678516701676527,
+      "ci95_hi": 0.05281483298323472,
+      "nominal_inside_ci95": true,
+      "n_tau_grid": 36,
+      "n_bias_grid": 33
+    },
+    "note": "At 20000 datasets the size is indistinguishable from the nominal 0.05 under both grid resolutions. The 0.070 reported by the 600-dataset Section 4 run is sampling noise, not a real excess; an earlier version of this manuscript claimed otherwise."
+  },
+  "beta_delta_absorption": {
+    "rows": [
+      {
+        "beta": 1.0,
+        "k_true": 0.1,
+        "k_hat_mean": 0.10042994350282486,
+        "k_hat_sd": 0.014477724167612406,
+        "k_hat_inflation_factor": 1.0042994350282486,
+        "n_datasets": 600,
+        "n_trials": 240
+      },
+      {
+        "beta": 0.95,
+        "k_true": 0.1,
+        "k_hat_mean": 0.11397966101694915,
+        "k_hat_sd": 0.0164821165848795,
+        "k_hat_inflation_factor": 1.1397966101694914,
+        "n_datasets": 600,
+        "n_trials": 240
+      },
+      {
+        "beta": 0.9,
+        "k_true": 0.1,
+        "k_hat_mean": 0.13010169491525422,
+        "k_hat_sd": 0.021382697580120846,
+        "k_hat_inflation_factor": 1.301016949152542,
+        "n_datasets": 600,
+        "n_trials": 240
+      },
+      {
+        "beta": 0.85,
+        "k_true": 0.1,
+        "k_hat_mean": 0.15122090395480223,
+        "k_hat_sd": 0.025283120597728078,
+        "k_hat_inflation_factor": 1.512209039548022,
+        "n_datasets": 600,
+        "n_trials": 240
+      },
+      {
+        "beta": 0.8,
+        "k_true": 0.1,
+        "k_hat_mean": 0.1780418079096045,
+        "k_hat_sd": 0.03293758160618592,
+        "k_hat_inflation_factor": 1.7804180790960449,
+        "n_datasets": 600,
+        "n_trials": 240
+      }
+    ],
+    "note": "Fitting the noise-only hyperbolic model to quasi-hyperbolic data inflates k_hat monotonically as beta falls, in the same direction as the additive case. The absorption result is therefore not an artefact of the additive parameterisation, though the numerical inflation factors are specific to each."
+  },
+  "design_dependence": {
+    "rows": [
+      {
+        "design": "broad_factorial",
+        "b_true": 0.0,
+        "n_trials": 240,
+        "n_window_true_k": 100,
+        "frac_of_window_inside_band": 0.0,
+        "power_T0_fitted_k": 0.0,
+        "power_T0p_true_k": 0.0,
+        "k_hat_mean": 0.10180240480961923,
+        "k_hat_inflation_factor": 1.0180240480961922,
+        "k_hat_median": 0.09983967935871745,
+        "k_hat_median_inflation_factor": 0.9983967935871744,
+        "k_hat_frac_above_1": 0.0,
+        "k_hat_frac_above_3": 0.0,
+        "k_hat_frac_at_grid_max": 0.0,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 100.26666666666667,
+        "frac_datasets_with_empty_fitted_window": 0.0
+      },
+      {
+        "design": "broad_factorial",
+        "b_true": 0.2,
+        "n_trials": 240,
+        "n_window_true_k": 100,
+        "frac_of_window_inside_band": 0.3,
+        "power_T0_fitted_k": 0.0,
+        "power_T0p_true_k": 0.0,
+        "k_hat_mean": 0.15820581162324648,
+        "k_hat_inflation_factor": 1.5820581162324647,
+        "k_hat_median": 0.1597194388777555,
+        "k_hat_median_inflation_factor": 1.5971943887775548,
+        "k_hat_frac_above_1": 0.0,
+        "k_hat_frac_above_3": 0.0,
+        "k_hat_frac_at_grid_max": 0.0,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 81.98333333333333,
+        "frac_datasets_with_empty_fitted_window": 0.0
+      },
+      {
+        "design": "broad_factorial",
+        "b_true": 0.35,
+        "n_trials": 240,
+        "n_window_true_k": 100,
+        "frac_of_window_inside_band": 0.4,
+        "power_T0_fitted_k": 0.0,
+        "power_T0p_true_k": 0.0,
+        "k_hat_mean": 0.21898376753507012,
+        "k_hat_inflation_factor": 2.189837675350701,
+        "k_hat_median": 0.2195991983967936,
+        "k_hat_median_inflation_factor": 2.195991983967936,
+        "k_hat_frac_above_1": 0.0,
+        "k_hat_frac_above_3": 0.0,
+        "k_hat_frac_at_grid_max": 0.0,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 63.71666666666667,
+        "frac_datasets_with_empty_fitted_window": 0.0
+      },
+      {
+        "design": "broad_factorial",
+        "b_true": 0.5,
+        "n_trials": 240,
+        "n_window_true_k": 100,
+        "frac_of_window_inside_band": 0.5,
+        "power_T0_fitted_k": 0.0,
+        "power_T0p_true_k": 0.0016666666666666668,
+        "k_hat_mean": 0.29968837675350707,
+        "k_hat_inflation_factor": 2.9968837675350706,
+        "k_hat_median": 0.29943887775551103,
+        "k_hat_median_inflation_factor": 2.9943887775551103,
+        "k_hat_frac_above_1": 0.0,
+        "k_hat_frac_above_3": 0.0,
+        "k_hat_frac_at_grid_max": 0.0,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 52.0,
+        "frac_datasets_with_empty_fitted_window": 0.0
+      },
+      {
+        "design": "narrow_reward",
+        "b_true": 0.0,
+        "n_trials": 240,
+        "n_window_true_k": 20,
+        "frac_of_window_inside_band": 0.0,
+        "power_T0_fitted_k": 0.006666666666666667,
+        "power_T0p_true_k": 0.005,
+        "k_hat_mean": 0.1134623246492986,
+        "k_hat_inflation_factor": 1.134623246492986,
+        "k_hat_median": 0.09983967935871745,
+        "k_hat_median_inflation_factor": 0.9983967935871744,
+        "k_hat_frac_above_1": 0.0,
+        "k_hat_frac_above_3": 0.0,
+        "k_hat_frac_at_grid_max": 0.0,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 25.833333333333332,
+        "frac_datasets_with_empty_fitted_window": 0.07333333333333333
+      },
+      {
+        "design": "narrow_reward",
+        "b_true": 0.2,
+        "n_trials": 240,
+        "n_window_true_k": 20,
+        "frac_of_window_inside_band": 1.0,
+        "power_T0_fitted_k": 0.013333333333333334,
+        "power_T0p_true_k": 0.1,
+        "k_hat_mean": 0.28042705410821644,
+        "k_hat_inflation_factor": 2.8042705410821642,
+        "k_hat_median": 0.23955911823647294,
+        "k_hat_median_inflation_factor": 2.395591182364729,
+        "k_hat_frac_above_1": 0.0033333333333333335,
+        "k_hat_frac_above_3": 0.0,
+        "k_hat_frac_at_grid_max": 0.0,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 5.816666666666666,
+        "frac_datasets_with_empty_fitted_window": 0.6166666666666667
+      },
+      {
+        "design": "narrow_reward",
+        "b_true": 0.35,
+        "n_trials": 240,
+        "n_window_true_k": 20,
+        "frac_of_window_inside_band": 1.0,
+        "power_T0_fitted_k": 0.0,
+        "power_T0p_true_k": 0.415,
+        "k_hat_mean": 0.542367735470942,
+        "k_hat_inflation_factor": 5.42367735470942,
+        "k_hat_median": 0.4491382765531063,
+        "k_hat_median_inflation_factor": 4.491382765531062,
+        "k_hat_frac_above_1": 0.085,
+        "k_hat_frac_above_3": 0.0016666666666666668,
+        "k_hat_frac_at_grid_max": 0.0016666666666666668,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 0.4166666666666667,
+        "frac_datasets_with_empty_fitted_window": 0.965
+      },
+      {
+        "design": "narrow_reward",
+        "b_true": 0.5,
+        "n_trials": 240,
+        "n_window_true_k": 20,
+        "frac_of_window_inside_band": 1.0,
+        "power_T0_fitted_k": 0.0,
+        "power_T0p_true_k": 0.785,
+        "k_hat_mean": 0.8720889779559119,
+        "k_hat_inflation_factor": 8.72088977955912,
+        "k_hat_median": 0.7285771543086174,
+        "k_hat_median_inflation_factor": 7.285771543086173,
+        "k_hat_frac_above_1": 0.25666666666666665,
+        "k_hat_frac_above_3": 0.015,
+        "k_hat_frac_at_grid_max": 0.006666666666666667,
+        "k_grid_min": 0.02,
+        "k_grid_max": 5.0,
+        "k_grid_points": 500,
+        "mean_window_size_at_k_hat": 0.016666666666666666,
+        "frac_datasets_with_empty_fitted_window": 0.9983333333333333
+      }
+    ],
+    "k_grid_sensitivity_narrow_b0.5": [
+      {
+        "k_grid_max": 0.6,
+        "k_hat_mean": 0.548570056497175,
+        "k_hat_median": 0.6,
+        "frac_at_grid_max": 0.635,
+        "n_at_grid_max": 381
+      },
+      {
+        "k_grid_max": 1.5,
+        "k_hat_mean": 0.7962881431767338,
+        "k_hat_median": 0.725234899328859,
+        "frac_at_grid_max": 0.075,
+        "n_at_grid_max": 45
+      },
+      {
+        "k_grid_max": 3.0,
+        "k_hat_mean": 0.8509947603121516,
+        "k_hat_median": 0.7276254180602006,
+        "frac_at_grid_max": 0.013333333333333334,
+        "n_at_grid_max": 8
+      },
+      {
+        "k_grid_max": 5.0,
+        "k_hat_mean": 0.8720889779559119,
+        "k_hat_median": 0.7285771543086174,
+        "frac_at_grid_max": 0.006666666666666667,
+        "n_at_grid_max": 4
+      },
+      {
+        "k_grid_max": 100.0,
+        "k_hat_mean": 1.1161070340367372,
+        "k_hat_median": 0.7299289928992899,
+        "frac_at_grid_max": 0.0016666666666666668,
+        "n_at_grid_max": 1
+      }
+    ],
+    "seed_sensitivity_narrow_b0.5": [
+      {
+        "seed": 1,
+        "k_hat_median": 0.708617234468938,
+        "power_T0p_true_k": 0.7616666666666667
+      },
+      {
+        "seed": 2,
+        "k_hat_median": 0.6886573146292586,
+        "power_T0p_true_k": 0.7583333333333333
+      },
+      {
+        "seed": 7,
+        "k_hat_median": 0.6986372745490983,
+        "power_T0p_true_k": 0.7483333333333333
+      },
+      {
+        "seed": 42,
+        "k_hat_median": 0.6986372745490983,
+        "power_T0p_true_k": 0.7416666666666667
+      },
+      {
+        "seed": 99,
+        "k_hat_median": 0.7185971943887777,
+        "power_T0p_true_k": 0.7483333333333333
+      },
+      {
+        "seed": 123,
+        "k_hat_median": 0.6736873747494991,
+        "power_T0p_true_k": 0.735
+      },
+      {
+        "seed": 777,
+        "k_hat_median": 0.708617234468938,
+        "power_T0p_true_k": 0.7416666666666667
+      },
+      {
+        "seed": 999,
+        "k_hat_median": 0.6986372745490983,
+        "power_T0p_true_k": 0.7366666666666667
+      },
+      {
+        "seed": 2718,
+        "k_hat_median": 0.7285771543086174,
+        "power_T0p_true_k": 0.7316666666666667
+      },
+      {
+        "seed": 31337,
+        "k_hat_median": 0.6736873747494991,
+        "power_T0p_true_k": 0.7433333333333333
+      },
+      {
+        "seed": 55555,
+        "k_hat_median": 0.7285771543086174,
+        "power_T0p_true_k": 0.7816666666666666
+      },
+      {
+        "seed": 80808,
+        "k_hat_median": 0.708617234468938,
+        "power_T0p_true_k": 0.7583333333333333
+      },
+      {
+        "seed": 90909,
+        "k_hat_median": 0.7485370741482966,
+        "power_T0p_true_k": 0.7383333333333333
+      },
+      {
+        "seed": 123456,
+        "k_hat_median": 0.6886573146292586,
+        "power_T0p_true_k": 0.7633333333333333
+      },
+      {
+        "seed": 654321,
+        "k_hat_median": 0.6986372745490983,
+        "power_T0p_true_k": 0.7383333333333333
+      }
+    ],
+    "seed_sensitivity_summary_narrow_b0.5": {
+      "n_alternative_seeds": 15,
+      "k_hat_median_min": 0.6736873747494991,
+      "k_hat_median_max": 0.7485370741482966,
+      "k_hat_median_sd": 0.020504940798491418,
+      "power_T0p_true_k_min": 0.7316666666666667,
+      "power_T0p_true_k_max": 0.7816666666666666,
+      "power_T0p_true_k_sd": 0.013678082727120308
+    },
+    "note": "Two distinct failure modes. In the broad factorial design the window pools a weak excess against a large deficit and both procedures fail, so circularity is not what costs the power there. In the narrow-reward design the whole window lies inside the band, pooling is harmless, and the true-k test works; the fitted-k test still fails because absorption empties its window. Circularity is decisive in the second regime and irrelevant in the first."
+  },
+  "figure_annotations": {
+    "fig3B_r_log_scale": "0.955",
+    "fig3B_median_abs_proportional_error_pct": "15.5",
+    "fig3B_n_participants": 60,
+    "fig3B_n_trials": 216,
+    "fig3A_x_star": "2.399",
+    "fig3C_tau_span": "0.65-9.00"
+  },
+  "power_analysis": [
+    {
+      "reps_per_cell": 5,
+      "n_trials_total": 120,
+      "b_true": 0.0,
+      "tau_true": 3.0,
+      "n_trials_in_window": 20,
+      "power_ceiling_test_T1": 0.00125,
+      "power_likelihood_ratio_T2": 0.045,
+      "power_likelihood_ratio_T2_k_known": 0.0325
+    },
+    {
+      "reps_per_cell": 5,
+      "n_trials_total": 120,
+      "b_true": 0.1,
+      "tau_true": 3.0,
+      "n_trials_in_window": 5,
+      "power_ceiling_test_T1": 0.03625,
+      "power_likelihood_ratio_T2": 0.1375,
+      "power_likelihood_ratio_T2_k_known": 0.345
+    },
+    {
+      "reps_per_cell": 5,
+      "n_trials_total": 120,
+      "b_true": 0.2,
+      "tau_true": 3.0,
+      "n_trials_in_window": 15,
+      "power_ceiling_test_T1": 0.04375,
+      "power_likelihood_ratio_T2": 0.2725,
+      "power_likelihood_ratio_T2_k_known": 0.80125
+    },
+    {
+      "reps_per_cell": 5,
+      "n_trials_total": 120,
+      "b_true": 0.3,
+      "tau_true": 3.0,
+      "n_trials_in_window": 20,
+      "power_ceiling_test_T1": 0.095,
+      "power_likelihood_ratio_T2": 0.44375,
+      "power_likelihood_ratio_T2_k_known": 0.985
+    },
+    {
+      "reps_per_cell": 5,
+      "n_trials_total": 120,
+      "b_true": 0.4,
+      "tau_true": 3.0,
+      "n_trials_in_window": 25,
+      "power_ceiling_test_T1": 0.28875,
+      "power_likelihood_ratio_T2": 0.60125,
+      "power_likelihood_ratio_T2_k_known": 0.99875
+    },
+    {
+      "reps_per_cell": 5,
+      "n_trials_total": 120,
+      "b_true": 0.5,
+      "tau_true": 3.0,
+      "n_trials_in_window": 25,
+      "power_ceiling_test_T1": 0.49875,
+      "power_likelihood_ratio_T2": 0.7225,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 10,
+      "n_trials_total": 240,
+      "b_true": 0.0,
+      "tau_true": 3.0,
+      "n_trials_in_window": 40,
+      "power_ceiling_test_T1": 0.0,
+      "power_likelihood_ratio_T2": 0.04625,
+      "power_likelihood_ratio_T2_k_known": 0.0475
+    },
+    {
+      "reps_per_cell": 10,
+      "n_trials_total": 240,
+      "b_true": 0.1,
+      "tau_true": 3.0,
+      "n_trials_in_window": 10,
+      "power_ceiling_test_T1": 0.01625,
+      "power_likelihood_ratio_T2": 0.18375,
+      "power_likelihood_ratio_T2_k_known": 0.56375
+    },
+    {
+      "reps_per_cell": 10,
+      "n_trials_total": 240,
+      "b_true": 0.2,
+      "tau_true": 3.0,
+      "n_trials_in_window": 30,
+      "power_ceiling_test_T1": 0.0975,
+      "power_likelihood_ratio_T2": 0.40375,
+      "power_likelihood_ratio_T2_k_known": 0.96625
+    },
+    {
+      "reps_per_cell": 10,
+      "n_trials_total": 240,
+      "b_true": 0.3,
+      "tau_true": 3.0,
+      "n_trials_in_window": 40,
+      "power_ceiling_test_T1": 0.3075,
+      "power_likelihood_ratio_T2": 0.665,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 10,
+      "n_trials_total": 240,
+      "b_true": 0.4,
+      "tau_true": 3.0,
+      "n_trials_in_window": 50,
+      "power_ceiling_test_T1": 0.52625,
+      "power_likelihood_ratio_T2": 0.8425,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 10,
+      "n_trials_total": 240,
+      "b_true": 0.5,
+      "tau_true": 3.0,
+      "n_trials_in_window": 50,
+      "power_ceiling_test_T1": 0.845,
+      "power_likelihood_ratio_T2": 0.925,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 15,
+      "n_trials_total": 360,
+      "b_true": 0.0,
+      "tau_true": 3.0,
+      "n_trials_in_window": 60,
+      "power_ceiling_test_T1": 0.00125,
+      "power_likelihood_ratio_T2": 0.0375,
+      "power_likelihood_ratio_T2_k_known": 0.05875
+    },
+    {
+      "reps_per_cell": 15,
+      "n_trials_total": 360,
+      "b_true": 0.1,
+      "tau_true": 3.0,
+      "n_trials_in_window": 15,
+      "power_ceiling_test_T1": 0.01875,
+      "power_likelihood_ratio_T2": 0.2375,
+      "power_likelihood_ratio_T2_k_known": 0.69875
+    },
+    {
+      "reps_per_cell": 15,
+      "n_trials_total": 360,
+      "b_true": 0.2,
+      "tau_true": 3.0,
+      "n_trials_in_window": 45,
+      "power_ceiling_test_T1": 0.11,
+      "power_likelihood_ratio_T2": 0.5475,
+      "power_likelihood_ratio_T2_k_known": 0.9975
+    },
+    {
+      "reps_per_cell": 15,
+      "n_trials_total": 360,
+      "b_true": 0.3,
+      "tau_true": 3.0,
+      "n_trials_in_window": 60,
+      "power_ceiling_test_T1": 0.43125,
+      "power_likelihood_ratio_T2": 0.8325,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 15,
+      "n_trials_total": 360,
+      "b_true": 0.4,
+      "tau_true": 3.0,
+      "n_trials_in_window": 75,
+      "power_ceiling_test_T1": 0.725,
+      "power_likelihood_ratio_T2": 0.95,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 15,
+      "n_trials_total": 360,
+      "b_true": 0.5,
+      "tau_true": 3.0,
+      "n_trials_in_window": 75,
+      "power_ceiling_test_T1": 0.9525,
+      "power_likelihood_ratio_T2": 0.9875,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 25,
+      "n_trials_total": 600,
+      "b_true": 0.0,
+      "tau_true": 3.0,
+      "n_trials_in_window": 100,
+      "power_ceiling_test_T1": 0.0,
+      "power_likelihood_ratio_T2": 0.04625,
+      "power_likelihood_ratio_T2_k_known": 0.0525
+    },
+    {
+      "reps_per_cell": 25,
+      "n_trials_total": 600,
+      "b_true": 0.1,
+      "tau_true": 3.0,
+      "n_trials_in_window": 25,
+      "power_ceiling_test_T1": 0.0275,
+      "power_likelihood_ratio_T2": 0.3125,
+      "power_likelihood_ratio_T2_k_known": 0.86125
+    },
+    {
+      "reps_per_cell": 25,
+      "n_trials_total": 600,
+      "b_true": 0.2,
+      "tau_true": 3.0,
+      "n_trials_in_window": 75,
+      "power_ceiling_test_T1": 0.145,
+      "power_likelihood_ratio_T2": 0.75625,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 25,
+      "n_trials_total": 600,
+      "b_true": 0.3,
+      "tau_true": 3.0,
+      "n_trials_in_window": 100,
+      "power_ceiling_test_T1": 0.5825,
+      "power_likelihood_ratio_T2": 0.95375,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 25,
+      "n_trials_total": 600,
+      "b_true": 0.4,
+      "tau_true": 3.0,
+      "n_trials_in_window": 125,
+      "power_ceiling_test_T1": 0.90625,
+      "power_likelihood_ratio_T2": 0.99375,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 25,
+      "n_trials_total": 600,
+      "b_true": 0.5,
+      "tau_true": 3.0,
+      "n_trials_in_window": 125,
+      "power_ceiling_test_T1": 1.0,
+      "power_likelihood_ratio_T2": 1.0,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 40,
+      "n_trials_total": 960,
+      "b_true": 0.0,
+      "tau_true": 3.0,
+      "n_trials_in_window": 160,
+      "power_ceiling_test_T1": 0.0,
+      "power_likelihood_ratio_T2": 0.0575,
+      "power_likelihood_ratio_T2_k_known": 0.04875
+    },
+    {
+      "reps_per_cell": 40,
+      "n_trials_total": 960,
+      "b_true": 0.1,
+      "tau_true": 3.0,
+      "n_trials_in_window": 40,
+      "power_ceiling_test_T1": 0.05,
+      "power_likelihood_ratio_T2": 0.47125,
+      "power_likelihood_ratio_T2_k_known": 0.96625
+    },
+    {
+      "reps_per_cell": 40,
+      "n_trials_total": 960,
+      "b_true": 0.2,
+      "tau_true": 3.0,
+      "n_trials_in_window": 120,
+      "power_ceiling_test_T1": 0.2275,
+      "power_likelihood_ratio_T2": 0.91,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 40,
+      "n_trials_total": 960,
+      "b_true": 0.3,
+      "tau_true": 3.0,
+      "n_trials_in_window": 160,
+      "power_ceiling_test_T1": 0.77875,
+      "power_likelihood_ratio_T2": 0.9925,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 40,
+      "n_trials_total": 960,
+      "b_true": 0.4,
+      "tau_true": 3.0,
+      "n_trials_in_window": 200,
+      "power_ceiling_test_T1": 0.98875,
+      "power_likelihood_ratio_T2": 1.0,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    },
+    {
+      "reps_per_cell": 40,
+      "n_trials_total": 960,
+      "b_true": 0.5,
+      "tau_true": 3.0,
+      "n_trials_in_window": 200,
+      "power_ceiling_test_T1": 1.0,
+      "power_likelihood_ratio_T2": 1.0,
+      "power_likelihood_ratio_T2_k_known": 1.0
+    }
+  ],
+  "power_summary_80pct": {
+    "b=0.0": {
+      "trials_needed_ceiling_test": null,
+      "trials_needed_likelihood_ratio": null,
+      "max_tested_trials": 960
+    },
+    "b=0.1": {
+      "trials_needed_ceiling_test": null,
+      "trials_needed_likelihood_ratio": null,
+      "max_tested_trials": 960
+    },
+    "b=0.2": {
+      "trials_needed_ceiling_test": null,
+      "trials_needed_likelihood_ratio": 960,
+      "max_tested_trials": 960
+    },
+    "b=0.3": {
+      "trials_needed_ceiling_test": null,
+      "trials_needed_likelihood_ratio": 360,
+      "max_tested_trials": 960
+    },
+    "b=0.4": {
+      "trials_needed_ceiling_test": 600,
+      "trials_needed_likelihood_ratio": 240,
+      "max_tested_trials": 960
+    },
+    "b=0.5": {
+      "trials_needed_ceiling_test": 240,
+      "trials_needed_likelihood_ratio": 240,
+      "max_tested_trials": 960
+    }
+  },
+  "power_false_positive_rate_check": [
+    {
+      "test": "power_ceiling_test_T1",
+      "b_true": 0.0,
+      "rate": [
+        0.00125,
+        0.0,
+        0.00125,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "test": "power_likelihood_ratio_T2",
+      "b_true": 0.0,
+      "rate": [
+        0.045,
+        0.04625,
+        0.0375,
+        0.04625,
+        0.0575
+      ]
+    }
+  ]
+}

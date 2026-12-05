@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use the code or the note, please cite the note as below. The DOI will be added once the preprint is posted."
+type: software
+title: "Fitting a noise-only model to biased choice data inflates the discount rate: reproducibility package"
+abstract: >-
+  Reproducibility package for the methodological note "Fitting a Noise-Only Model
+  to Biased Choice Data Inflates the Discount Rate: Identifiability Limits and
+  Design Recommendations for Intertemporal Choice". Contains the derivation and
+  simulation script, a cross-check script that asserts every number quoted in the
+  manuscript matches the code's output, an independent adversarial re-derivation
+  by different numerical methods, the five figures, and the machine-readable
+  records of all verified quantities. The note contains no empirical data and no
+  new mathematics; every analytic ingredient is standard and attributed.
+authors:
+  - family-names: Kaya
+    given-names: Ali Han
+    orcid: "https://orcid.org/0009-0007-4742-9962"
+    affiliation: "Berlin School of Mind and Brain, Humboldt-Universität zu Berlin, Berlin, Germany"
+    email: "ali.han.kaya@student.hu-berlin.de"
+license: MIT
+keywords:
+  - intertemporal choice
+  - present bias
+  - Fechnerian models
+  - identifiability
+  - Fisher information
+  - drift-diffusion model
+  - reproducibility

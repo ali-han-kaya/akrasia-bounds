@@ -1,0 +1,33 @@
+# Derleme artıkları — üretilir, depoya girmez
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.xdv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+*.egg-info/
+
+# Ortam ve editör
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+
+# Geçici ölçüm klasörleri
+_olcum-*/
+_taze-kopya-*/
+_gecici-*/
+
+# Not: Manuscript_Akrasia_Bounds.pdf ve .docx TESLİM dosyalarıdır — bilerek izlenir.
+#      Figure1..5.png aynı şekilde. Bunları yukarıdaki desenlere eklemeyin.
