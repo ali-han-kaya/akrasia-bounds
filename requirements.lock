@@ -1,0 +1,22 @@
+# Exact environment in which the shipped figures and JSON records were
+# regenerated, written with `pip freeze` from a clean venv:
+#
+#   Python 3.14.6  (CPython, macOS-27.2-arm64-arm-64bit-Mach-O)
+#   python3.14 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt
+#   .venv/bin/python -m pip freeze > requirements.lock
+#
+# requirements.txt holds the two direct pins; this file fixes the resolved
+# dependencies as well, so `pip install -r requirements.lock` reproduces the
+# whole set. Rendered pixels can still differ on another platform or freetype.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6
