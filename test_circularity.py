@@ -4,8 +4,11 @@ Procedure under test (what Section 4 says is 'not a test'):
   2. fit the NOISE-ONLY model (k, tau) by MLE to those same choices
   3. compute dV using the FITTED k-hat
   4. binomial test: does P(choose immediate) exceed 1/2 where dV(k-hat)>0 ?
-If the manuscript is right, power should equal alpha (~0.05). Let's see.
+If the manuscript is right, power should equal alpha (~0.05). The script asserts
+that no bias level pushes it above alpha, and that mean k_hat rises with b;
+it exits non-zero if either check fails.
 """
+import sys
 import numpy as np
 from math import lgamma, log, exp
 
@@ -40,6 +43,7 @@ def fit_noise_only(ch,R_B,t):
 
 rng=np.random.default_rng(4242)
 print(f"{'b_true':>7} {'n_trials':>9} {'power(circular test)':>21} {'mean k_hat':>11} (k_true=0.10)")
+rows=[]
 for b in (0.0,0.2,0.35,0.5):
     for reps in (10,):
         R_B,t=design(reps); n=len(R_B); d_true=dV(R_B,t,0.10)
@@ -51,4 +55,21 @@ for b in (0.0,0.2,0.35,0.5):
             d_hat=dV(R_B,t,kh); w=d_hat>0
             if w.sum()>0:
                 if binom_tail(int(ch[w].sum()),int(w.sum()))<0.05: rej+=1
-        print(f"{b:>7.2f} {n:>9} {rej/M:>21.3f} {np.mean(khs):>11.3f}")
+        power=rej/M; kbar=float(np.mean(khs))
+        rows.append((b,n,power,kbar))
+        print(f"{b:>7.2f} {n:>9} {power:>21.3f} {kbar:>11.3f}")
+
+# The two claims the table is meant to demonstrate.
+ALPHA=0.05
+failures=[]
+for b,_,power,_ in rows:
+    if power>ALPHA:
+        failures.append(f"circular test power {power:.3f} at b_true={b:.2f} exceeds alpha={ALPHA}")
+khats=[kbar for _,_,_,kbar in rows]
+if not all(x<y for x,y in zip(khats,khats[1:])):
+    failures.append("mean k_hat is not increasing in b_true: "+", ".join(f"{v:.3f}" for v in khats))
+if failures:
+    for msg in failures: print("FAIL  "+msg)
+    sys.exit(1)
+print(f"ALL CHECKS PASSED — power <= {ALPHA} at every b_true; mean k_hat increasing: "
+      +", ".join(f"{v:.3f}" for v in khats))
